@@ -1,5 +1,12 @@
 # Embedded Bootloader & Firmware Update Validation System
 
+![ARM Cortex-M3](https://img.shields.io/badge/Architecture-ARM%20Cortex--M3-blue)
+![Language](https://img.shields.io/badge/Language-C-green)
+![Build](https://img.shields.io/badge/Build-CMake%20%7C%20Ninja-orange)
+![Testing](https://img.shields.io/badge/Tests-12%2F12%20PASS-brightgreen)
+![Simulation](https://img.shields.io/badge/Simulation-QEMU-purple)
+![Debugging](https://img.shields.io/badge/Debug-GDB-red)
+
 A Cortex-M3 embedded bootloader designed to validate application firmware before transferring execution.
 
 The system implements firmware metadata validation, image-size validation, CRC32 integrity verification, firmware version checking, anti-rollback protection, update-state validation, and controlled bootloader-to-application handoff.
@@ -62,6 +69,10 @@ Application Execution
 ---
 
 ## System Architecture
+
+<p align="center">
+  <img src="docs/architecture.svg" alt="Embedded Bootloader System Architecture" width="850">
+</p>
 
 ```text
                          EMBEDDED BOOTLOADER SYSTEM
