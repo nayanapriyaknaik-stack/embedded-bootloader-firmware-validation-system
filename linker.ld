@@ -40,6 +40,16 @@ SECTIONS
     } > BOOTLOADER
 
     /* -------------------------
+       Persistent bootloader state
+       ------------------------- */
+    .bootloader_state 0x00003F00 :
+    {
+        . = ALIGN(4);
+        KEEP(*(.bootloader_state))
+        . = ALIGN(4);
+    } > BOOTLOADER
+
+    /* -------------------------
        Initialized data
        ------------------------- */
     .data :

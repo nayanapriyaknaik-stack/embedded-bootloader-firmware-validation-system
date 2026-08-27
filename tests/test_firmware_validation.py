@@ -5,7 +5,7 @@ import zlib
 FIRMWARE_DIR = Path("build")
 
 MAGIC = 0x46574D47
-EXPECTED_VERSION = 1
+ACTIVE_VERSION = 1
 MAX_IMAGE_SIZE = 0xC000
 
 METADATA_OFFSET = 0x4078
@@ -29,18 +29,19 @@ def validate_firmware(path):
         METADATA_OFFSET
     )
 
-    print(f"  Magic       : {hex(magic)}")
-    print(f"  Version     : {version}")
-    print(f"  Image size  : {hex(image_size)}")
-    print(f"  Stored CRC  : {hex(stored_crc)}")
+    print(f"  Magic          : {hex(magic)}")
+    print(f"  Version        : {version}")
+    print(f"  Active Version : {ACTIVE_VERSION}")
+    print(f"  Image size     : {hex(image_size)}")
+    print(f"  Stored CRC     : {hex(stored_crc)}")
 
     # Magic validation
     if magic != MAGIC:
         return False, "Invalid magic"
 
-    # Version validation
-    if version != EXPECTED_VERSION:
-        return False, "Invalid firmware version"
+    # Anti-rollback validation
+    if version <= ACTIVE_VERSION:
+        return False, "Firmware version rejected (anti-rollback)"
 
     # Image size validation
     if image_size == 0 or image_size > MAX_IMAGE_SIZE:
@@ -69,11 +70,12 @@ def validate_firmware(path):
 
 def main():
     tests = [
-        ("build/firmware_crc_valid.bin", True),
-        ("build/firmware_crc_bad.bin", False),
-        ("build/firmware_bad_version.bin", False),
-        ("build/firmware_bad_size.bin", False),
-    ]
+    ("build/firmware_version2.bin", True),
+    ("build/firmware_crc_valid.bin", False),
+    ("build/firmware_version0.bin", False),
+    ("build/firmware_version2_crc_bad.bin", False),
+    ("build/firmware_version2_bad_size.bin", False),
+]
 
     passed = 0
 

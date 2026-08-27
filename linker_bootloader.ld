@@ -6,8 +6,7 @@ MEMORY
      * Bootloader occupies the first 16 KB
      * of Flash.
      */
-    FLASH (rx)  : ORIGIN = 0x00000000, LENGTH = 16K
-
+       FLASH (rx)  : ORIGIN = 0x00000000, LENGTH = 16K
     /*
      * RAM remains available to bootloader/application.
      */
@@ -54,6 +53,28 @@ SECTIONS
 
         _etext = .;
     } > FLASH
+    /*
+     * -------------------------
+     * Persistent bootloader state
+     * -------------------------
+     */
+    /*
+     * -------------------------
+     * Persistent bootloader state
+     * -------------------------
+     *
+     * Fixed at the last 256 bytes
+     * of the 16 KB bootloader area.
+     */
+    .bootloader_state 0x00003F00 :
+    {
+        . = ALIGN(4);
+
+        KEEP(*(.bootloader_state))
+
+        . = ALIGN(4);
+    } > FLASH
+
 
     /*
      * -------------------------

@@ -1,5 +1,17 @@
+# Build output
 build/
-*.elf
-*.bin
-*.o
-*.obj
+
+# IDE files
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temporary/backup files
+*.backup
+*.bak
+*~
+
+# Debug/log files
+*.log

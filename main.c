@@ -6,16 +6,19 @@ volatile uint32_t counter = 0;
 /*
  * Firmware metadata.
  *
- * CRC32 will be calculated later.
- * For now, crc32 is set to zero.
+ * Version 2 is intentionally newer than the bootloader's
+ * currently active version 1.
+ *
+ * The CRC32 field is initially zero and is populated by
+ * the firmware image generation step.
  */
 __attribute__((section(".firmware_metadata")))
 const FirmwareMetadata firmware_metadata =
 {
     .magic = FIRMWARE_MAGIC,
-    .version = 1,
-    .image_size = 0x88,
-    .crc32 = 0
+    .version = 2U,
+    .image_size = 0x88U,
+    .crc32 = 0U
 };
 
 int main(void)
@@ -24,6 +27,4 @@ int main(void)
     {
         counter++;
     }
-
-    return 0;
 }
