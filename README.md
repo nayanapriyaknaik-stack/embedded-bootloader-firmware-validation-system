@@ -67,6 +67,11 @@ Application Execution
 - Automated firmware test-image generation
 
 ---
+## Architecture Diagram
+
+The following diagram illustrates the complete bootloader validation and application handoff flow.
+
+
 
 ## System Architecture
 
